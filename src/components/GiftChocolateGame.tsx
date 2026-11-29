@@ -222,7 +222,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.4 }}
-            className="relative rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFE8F0] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-6 sm:p-10 text-center overflow-hidden"
+            className="relative rounded-[28px] sm:rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFE8F0] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-4 sm:p-10 text-center overflow-hidden"
           >
             {/* Top Navigation Bar */}
             <div className="flex items-center justify-between mb-4">
@@ -262,7 +262,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-[0_14px_32px_rgba(120,53,15,0.16)] bg-[#FFF5F8] mb-5"
+              className="w-32 h-32 min-[360px]:w-40 min-[360px]:h-40 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-4 border-white shadow-[0_14px_32px_rgba(120,53,15,0.16)] bg-[#FFF5F8] mb-4 sm:mb-5"
             >
               <IllustrationFrame
                 src={IMAGES.pandaHoldingChocolate}
@@ -272,7 +272,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
               />
             </motion.div>
 
-            <h1 className="font-cursive text-4xl sm:text-5xl md:text-6xl text-[#C9184A] leading-tight text-balance">
+            <h1 className="font-cursive text-[34px] min-[360px]:text-4xl sm:text-5xl md:text-6xl text-[#C9184A] leading-tight text-balance">
               Sweet Chocolate Challenge 🍫
             </h1>
 
@@ -281,14 +281,14 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             </p>
 
             {/* Preview strip of the 5 chocolate treats */}
-            <div className="mt-6 flex items-center justify-center gap-2.5 sm:gap-4 flex-wrap max-w-md mx-auto">
+            <div className="mt-5 sm:mt-6 flex items-center justify-center gap-2 sm:gap-4 flex-wrap max-w-md mx-auto">
               {CHOCOLATE_TYPES.map((choco, idx) => (
                 <motion.div
                   key={choco.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + idx * 0.06 }}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${choco.accentBg} border-2 ${choco.accentBorder} p-1 shadow-sm`}
+                  className={`w-11 h-11 min-[360px]:w-13 min-[360px]:h-13 sm:w-16 sm:h-16 rounded-2xl ${choco.accentBg} border-2 ${choco.accentBorder} p-1 shadow-sm`}
                   title={choco.title}
                 >
                   <IllustrationFrame
@@ -308,7 +308,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={startGame}
-                className="min-h-[54px] px-10 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-lg shadow-[0_12px_28px_rgba(217,4,41,0.3)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[54px] px-8 sm:px-10 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_12px_28px_rgba(217,4,41,0.3)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0"
               >
                 Let&apos;s Play 🍫
               </motion.button>
@@ -326,17 +326,17 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.4 }}
-            className="relative rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFEAF1] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-4 sm:p-7"
+            className="relative rounded-[28px] sm:rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFEAF1] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-3.5 sm:p-7"
           >
             {/* Top Utility Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
               <button
                 type="button"
                 onClick={() => {
                   soundFx.playTap();
                   onClose();
                 }}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-[#F497B6] text-[#9E1442] text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/95 border border-[#F497B6] text-[#9E1442] text-xs sm:text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Gifts</span>
@@ -347,7 +347,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#F497B6] text-[#9E1442] text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-[#F497B6] text-[#9E1442] text-xs sm:text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Restart Game</span>
@@ -356,12 +356,12 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             </div>
 
             {/* Game Title & Counters */}
-            <div className="text-center mb-4">
-              <h1 className="font-cursive text-4xl sm:text-5xl text-[#C9184A] leading-tight">
+            <div className="text-center mb-3.5 sm:mb-4">
+              <h1 className="font-cursive text-[32px] min-[360px]:text-4xl sm:text-5xl text-[#C9184A] leading-tight">
                 Find Your Sweet Matches! 🍫
               </h1>
 
-              <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base font-bold text-[#6B2F0E] tabular-nums">
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm sm:text-base font-bold text-[#6B2F0E] tabular-nums">
                 <span>{matchedPairs} / 5 Sweet Pairs Matched</span>
                 <span aria-hidden="true" className="text-[#F497B6]">·</span>
                 <span>Moves: {moves}</span>
@@ -398,7 +398,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             </div>
 
             {/* 10 Chocolate Cards Grid: 2 cols on mobile, 3 on tablet, 5 on desktop */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 max-w-4xl mx-auto">
               {cards.map((card, index) => {
                 const revealed = card.isFlipped || card.isMatched;
                 const isMismatched = mismatchIndices.includes(index);
@@ -527,10 +527,10 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#FF8FAB] shadow-[0_28px_70px_rgba(201,24,74,0.22)] p-5 sm:p-8 lg:p-10 text-center overflow-hidden"
+            className="relative z-10 rounded-[28px] sm:rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#FF8FAB] shadow-[0_28px_70px_rgba(201,24,74,0.22)] p-4 sm:p-8 lg:p-10 text-center overflow-hidden"
           >
             {/* Celebration Top Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-4">
               <span className="text-xs sm:text-sm font-bold text-[#C9184A] tabular-nums">
                 5 / 5 Sweet Pairs Matched · Moves: {moves}
               </span>
@@ -540,7 +540,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
             </div>
 
             {/* Celebration Stage: Fairy-Light Tree + Folded Greeting Card + Bouncing Birthday Doll */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center my-3 sm:my-4">
               {/* Left: Birthday Fairy-Light Tree */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.86, y: 16 }}
@@ -548,7 +548,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
                 transition={{ duration: 0.55, delay: 0.1 }}
                 className="lg:col-span-3 flex flex-col items-center justify-center order-2 lg:order-1"
               >
-                <BirthdayFairyTreeSVG className="w-40 h-44 sm:w-48 sm:h-52 drop-shadow-sm" />
+                <BirthdayFairyTreeSVG className="w-36 h-40 sm:w-48 sm:h-52 drop-shadow-sm" />
               </motion.div>
 
               {/* Center: Animated Opening Folded Birthday Greeting Card */}
@@ -557,7 +557,7 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
                   initial={{ opacity: 0, y: 24, rotateX: -20, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                   transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative w-full max-w-md rounded-[30px] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9FB] to-[#FFF0F5] border-2 border-[#F4729E] shadow-[0_18px_46px_rgba(225,29,98,0.18)] p-6 sm:p-8"
+                  className="relative w-full max-w-md rounded-[26px] sm:rounded-[30px] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9FB] to-[#FFF0F5] border-2 border-[#F4729E] shadow-[0_18px_46px_rgba(225,29,98,0.18)] p-5 sm:p-8"
                 >
                   {/* Card Top Ribbon & Fold Crease Accent */}
                   <div className="flex items-center justify-center gap-3 mb-2">
@@ -568,15 +568,15 @@ export const GiftChocolateGame: React.FC<GiftChocolateGameProps> = ({
 
                   {/* Birthday Cake Illustration inside the card */}
                   <div className="flex justify-center my-1">
-                    <AnimatedCakeSVG className="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-sm" />
+                    <AnimatedCakeSVG className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-sm" />
                   </div>
 
                   {/* Exact Required Greeting Card Message */}
-                  <h1 className="font-cursive text-4xl sm:text-[44px] text-[#C9184A] leading-tight text-balance mt-1">
+                  <h1 className="font-cursive text-[32px] min-[360px]:text-4xl sm:text-[44px] text-[#C9184A] leading-tight text-balance mt-1">
                     Happiest 21st Birthday, Dear Sony! 🎂💗
                   </h1>
 
-                  <p className="mt-4 font-handwritten text-2xl sm:text-3xl text-[#5C1A33] font-semibold leading-snug">
+                  <p className="mt-3.5 sm:mt-4 font-handwritten text-2xl sm:text-3xl text-[#5C1A33] font-semibold leading-snug">
                     Lots of love from your childhood friend, Mubeen.
                   </p>
 

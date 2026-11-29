@@ -82,14 +82,14 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
       className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-12"
     >
       {/* Top Birthday Greeting Banner */}
-      <div className="text-center max-w-3xl mx-auto mb-8">
+      <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <div className="inline-flex items-center justify-center gap-3 mb-2">
           <Sparkles className="w-5 h-5 text-[#E11D62]" aria-hidden="true" />
           <CuteBowSVG className="w-12 h-8" />
           <Sparkles className="w-5 h-5 text-[#E11D62]" aria-hidden="true" />
         </div>
 
-        <h1 className="font-cursive text-5xl sm:text-6xl md:text-7xl text-[#C9184A] leading-tight text-balance drop-shadow-[0_2px_10px_rgba(255,143,171,0.3)]">
+        <h1 className="font-cursive text-[40px] min-[360px]:text-5xl sm:text-6xl md:text-7xl text-[#C9184A] leading-tight text-balance drop-shadow-[0_2px_10px_rgba(255,143,171,0.3)]">
           Happiest {BIRTHDAY_PERSON.ageLabel} Birthday
         </h1>
 
@@ -99,14 +99,14 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
       </div>
 
       {/* Main Split Card: Cute Panda Greeting + Secret Code Keypad */}
-      <div className="relative mx-auto max-w-4xl rounded-[32px] bg-white/88 backdrop-blur-md border-2 border-[#F7B2C9] shadow-[0_20px_55px_rgba(217,4,41,0.11)] p-5 sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="relative mx-auto max-w-4xl rounded-[28px] sm:rounded-[32px] bg-white/88 backdrop-blur-md border-2 border-[#F7B2C9] shadow-[0_20px_55px_rgba(217,4,41,0.11)] p-4 sm:p-8 lg:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           {/* Left Decorative Column (Panda + Prompt) */}
           <div className="lg:col-span-5 flex flex-col items-center text-center">
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-[#FFE0EB] shadow-[0_12px_28px_rgba(225,29,98,0.14)] bg-[#FFF9FB]"
+              className="relative w-32 h-32 min-[360px]:w-36 min-[360px]:h-36 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-[#FFE0EB] shadow-[0_12px_28px_rgba(225,29,98,0.14)] bg-[#FFF9FB]"
             >
               <IllustrationFrame
                 src={IMAGES.birthdayGirlEntry}
@@ -145,7 +145,7 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
             >
               <div
                 aria-label="Entered secret code"
-                className={`min-h-[64px] w-full rounded-2xl px-4 py-3 flex items-center justify-center gap-2.5 border-2 transition-colors ${
+                className={`min-h-[58px] sm:min-h-[64px] w-full rounded-2xl px-2.5 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 border-2 transition-colors ${
                   isUnlocked
                     ? 'bg-[#FFF0F6] border-[#E11D62]'
                     : errorMessage
@@ -163,14 +163,14 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
                       key={`${index}-${token}`}
                       initial={{ scale: 0.6, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full font-bold text-xl flex items-center justify-center shadow-sm tabular-nums ${
+                      className={`w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 sm:w-11 sm:h-11 rounded-full font-bold text-base sm:text-xl flex items-center justify-center shadow-sm tabular-nums ${
                         token === PANDA_SYMBOL
                           ? 'bg-[#FFE4EC] border-2 border-[#FF75A0]'
                           : 'bg-gradient-to-br from-[#FF75A0] to-[#E11D62] text-white'
                       }`}
                     >
                       {token === PANDA_SYMBOL ? (
-                        <TinyPandaSVG className="w-7 h-6" />
+                        <TinyPandaSVG className="w-5 h-4 sm:w-7 sm:h-6" />
                       ) : (
                         token
                       )}
@@ -221,7 +221,7 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
                     whileHover={{ scale: 1.07 }}
                     whileTap={{ scale: 0.92 }}
                     onClick={() => appendToken(num)}
-                    className="w-16 h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FF75A0] via-[#FF4D8D] to-[#D90429] text-white font-bold text-xl shadow-[0_6px_16px_rgba(225,29,98,0.24)] hover:shadow-[0_8px_20px_rgba(225,29,98,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer tabular-nums"
+                    className="w-[58px] h-[58px] min-[360px]:w-16 min-[360px]:h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FF75A0] via-[#FF4D8D] to-[#D90429] text-white font-bold text-xl shadow-[0_6px_16px_rgba(225,29,98,0.24)] hover:shadow-[0_8px_20px_rgba(225,29,98,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer tabular-nums"
                   >
                     {num}
                   </motion.button>
@@ -234,9 +234,9 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
                   whileTap={{ scale: 0.92 }}
                   onClick={() => appendToken(PANDA_SYMBOL)}
                   aria-label="Enter panda symbol"
-                  className="w-16 h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FFF8FA] to-[#FFE0EB] border-2 border-[#F4729E] shadow-[0_6px_16px_rgba(225,29,98,0.16)] hover:from-[#FFF0F5] hover:to-[#FFD1E2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer"
+                  className="w-[58px] h-[58px] min-[360px]:w-16 min-[360px]:h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FFF8FA] to-[#FFE0EB] border-2 border-[#F4729E] shadow-[0_6px_16px_rgba(225,29,98,0.16)] hover:from-[#FFF0F5] hover:to-[#FFD1E2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer"
                 >
-                  <TinyPandaSVG className="w-10 h-8" />
+                  <TinyPandaSVG className="w-9 h-7 sm:w-10 sm:h-8" />
                 </motion.button>
 
                 <motion.button
@@ -244,7 +244,7 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
                   whileHover={{ scale: 1.07 }}
                   whileTap={{ scale: 0.92 }}
                   onClick={() => appendToken('0')}
-                  className="w-16 h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FF75A0] via-[#FF4D8D] to-[#D90429] text-white font-bold text-xl shadow-[0_6px_16px_rgba(225,29,98,0.24)] hover:shadow-[0_8px_20px_rgba(225,29,98,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer tabular-nums"
+                  className="w-[58px] h-[58px] min-[360px]:w-16 min-[360px]:h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FF75A0] via-[#FF4D8D] to-[#D90429] text-white font-bold text-xl shadow-[0_6px_16px_rgba(225,29,98,0.24)] hover:shadow-[0_8px_20px_rgba(225,29,98,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer tabular-nums"
                 >
                   0
                 </motion.button>
@@ -255,7 +255,7 @@ export const PageEntryCode: React.FC<PageEntryCodeProps> = ({ onUnlock }) => {
                   whileTap={{ scale: 0.92 }}
                   onClick={removeLastDigit}
                   aria-label="Remove last digit"
-                  className="w-16 h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FFE0EB] to-[#FFB3C6] border-2 border-[#F4729E] text-[#9E1442] font-bold text-2xl shadow-sm hover:from-[#FFD1E2] hover:to-[#FF9EBB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer"
+                  className="w-[58px] h-[58px] min-[360px]:w-16 min-[360px]:h-16 sm:w-[66px] sm:h-[66px] rounded-full bg-gradient-to-br from-[#FFE0EB] to-[#FFB3C6] border-2 border-[#F4729E] text-[#9E1442] font-bold text-2xl shadow-sm hover:from-[#FFD1E2] hover:to-[#FF9EBB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] flex items-center justify-center cursor-pointer"
                 >
                   <span aria-hidden="true">×</span>
                   <Delete className="sr-only" />

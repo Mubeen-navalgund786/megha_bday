@@ -10,10 +10,10 @@ interface PageWelcomeProps {
 }
 
 const NO_OFFSETS = [
-  { x: 34, y: -14, rotate: 6 },
-  { x: -38, y: 12, rotate: -7 },
-  { x: 26, y: 18, rotate: 5 },
-  { x: -24, y: -16, rotate: -5 },
+  { x: 16, y: -12, rotate: 5 },
+  { x: -18, y: 10, rotate: -6 },
+  { x: 14, y: 14, rotate: 4 },
+  { x: -14, y: -14, rotate: -4 },
 ];
 
 export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
@@ -57,23 +57,23 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
         </motion.div>
 
         {/* Semicircle Dome */}
-        <div className="relative w-full rounded-t-[260px] rounded-b-[42px] bg-gradient-to-b from-[#FFE0EB] via-[#FFF4F8] to-[#FFFFFF] border-2 border-[#F7A8C4] shadow-[0_20px_50px_rgba(225,29,98,0.12)] px-6 pt-10 pb-8 sm:px-10 sm:pt-12 sm:pb-10 text-center overflow-hidden">
+        <div className="relative w-full rounded-t-[260px] rounded-b-[36px] sm:rounded-b-[42px] bg-gradient-to-b from-[#FFE0EB] via-[#FFF4F8] to-[#FFFFFF] border-2 border-[#F7A8C4] shadow-[0_20px_50px_rgba(225,29,98,0.12)] px-4 pt-9 pb-7 sm:px-10 sm:pt-12 sm:pb-10 text-center overflow-hidden">
           {/* Decorative inner scalloped ring */}
           <div
-            className="pointer-events-none absolute inset-3 rounded-t-[246px] rounded-b-[32px] border border-dashed border-[#FF8FAB]/70"
+            className="pointer-events-none absolute inset-2.5 sm:inset-3 rounded-t-[246px] rounded-b-[28px] sm:rounded-b-[32px] border border-dashed border-[#FF8FAB]/70"
             aria-hidden="true"
           />
 
           {/* Tiny stars & hearts inside semicircle */}
-          <div className="pointer-events-none absolute top-9 left-8 sm:left-14 animate-twinkle" aria-hidden="true">
-            <Star className="w-5 h-5 text-[#E11D62]/65 fill-[#FFB3C6]" />
+          <div className="pointer-events-none absolute top-11 left-6 sm:top-9 sm:left-14 animate-twinkle" aria-hidden="true">
+            <Star className="w-4 h-4 sm:w-5 sm:h-5 text-[#E11D62]/65 fill-[#FFB3C6]" />
           </div>
           <div
-            className="pointer-events-none absolute top-9 right-8 sm:right-14 animate-twinkle"
+            className="pointer-events-none absolute top-11 right-6 sm:top-9 sm:right-14 animate-twinkle"
             style={{ animationDelay: '0.7s' }}
             aria-hidden="true"
           >
-            <Heart className="w-5 h-5 text-[#D90429]/65 fill-[#FF75A0]" />
+            <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-[#D90429]/65 fill-[#FF75A0]" />
           </div>
           <div
             className="pointer-events-none absolute bottom-10 left-5 sm:left-10 hidden sm:block animate-twinkle"
@@ -95,7 +95,7 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white shadow-[0_10px_28px_rgba(225,29,98,0.16)] bg-[#FFF5F8] mb-5"
+              className="w-32 h-32 min-[360px]:w-36 min-[360px]:h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white shadow-[0_10px_28px_rgba(225,29,98,0.16)] bg-[#FFF5F8] mb-4 sm:mb-5"
             >
               <IllustrationFrame
                 src={IMAGES.welcomeFriendsArt}
@@ -105,14 +105,14 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
               />
             </motion.div>
 
-            <h1 className="font-cursive text-4xl sm:text-5xl md:text-6xl text-[#C9184A] leading-tight text-balance drop-shadow-[0_2px_8px_rgba(255,143,171,0.35)]">
+            <h1 className="font-cursive text-[36px] min-[360px]:text-4xl sm:text-5xl md:text-6xl text-[#C9184A] leading-tight text-balance drop-shadow-[0_2px_8px_rgba(255,143,171,0.35)] px-1">
               This is a special gift for you
             </h1>
 
-            <div className="mt-4 flex items-center justify-center gap-3 text-[#B5174B]/80 text-sm font-medium">
-              <TinyPandaSVG className="w-10 h-8" />
+            <div className="mt-3.5 sm:mt-4 flex items-center justify-center gap-2.5 sm:gap-3 text-[#B5174B]/80 text-sm font-medium">
+              <TinyPandaSVG className="w-9 h-7 sm:w-10 sm:h-8 shrink-0" />
               <span>Wrapped with love for Sony</span>
-              <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF75A0]" />
+              <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF75A0] shrink-0" />
             </div>
           </div>
         </div>
@@ -124,14 +124,14 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
           Are you excited?
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 min-h-[72px]">
+        <div className="flex flex-wrap items-center justify-center gap-3 min-[360px]:gap-4 sm:gap-6 min-h-[72px]">
           {/* YES Bubble Button */}
           <motion.button
             type="button"
             onClick={handleYesClick}
             whileHover={{ scale: 1.06, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="min-h-[52px] min-w-[140px] px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-lg shadow-[0_10px_24px_rgba(217,4,41,0.3)] hover:shadow-[0_14px_30px_rgba(217,4,41,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] transition-shadow cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[50px] min-w-[120px] sm:min-w-[140px] px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_10px_24px_rgba(217,4,41,0.3)] hover:shadow-[0_14px_30px_rgba(217,4,41,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] transition-shadow cursor-pointer whitespace-nowrap shrink-0"
           >
             YES 💗
           </motion.button>
@@ -147,7 +147,7 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
             }}
             transition={{ type: 'spring', stiffness: 360, damping: 16 }}
             whileTap={{ scale: 0.92 }}
-            className="min-h-[52px] min-w-[132px] px-7 py-3.5 rounded-full bg-white/95 border-2 border-[#F497B6] text-[#9E1442] font-bold text-lg shadow-[0_8px_20px_rgba(225,29,98,0.1)] hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[50px] min-w-[116px] sm:min-w-[132px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/95 border-2 border-[#F497B6] text-[#9E1442] font-bold text-base sm:text-lg shadow-[0_8px_20px_rgba(225,29,98,0.1)] hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
           >
             NO 🙈
           </motion.button>
@@ -207,10 +207,10 @@ export const PageWelcome: React.FC<PageWelcomeProps> = ({ onAccept }) => {
               })}
               <motion.div
                 initial={{ scale: 0.7, opacity: 0 }}
-                animate={{ scale: 1.08, opacity: 1 }}
-                className="rounded-3xl bg-white/95 border-2 border-[#FF8FAB] px-8 py-5 shadow-xl text-center"
+                animate={{ scale: 1.04, opacity: 1 }}
+                className="mx-4 rounded-3xl bg-white/95 border-2 border-[#FF8FAB] px-6 sm:px-8 py-5 shadow-xl text-center"
               >
-                <p className="font-cursive text-4xl text-[#C9184A]">Yay! Let&apos;s go! ✨</p>
+                <p className="font-cursive text-3xl sm:text-4xl text-[#C9184A]">Yay! Let&apos;s go! ✨</p>
               </motion.div>
             </div>
           </motion.div>

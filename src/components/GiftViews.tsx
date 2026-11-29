@@ -63,7 +63,7 @@ export const GiftMemoriesView: React.FC<GiftMemoriesViewProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.08, y: -12 }}
             transition={{ duration: 0.35 }}
-            className="min-h-[380px] rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-8 flex flex-col items-center justify-center text-center"
+            className="min-h-[320px] sm:min-h-[380px] rounded-[28px] sm:rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-6 sm:p-8 flex flex-col items-center justify-center text-center"
           >
             <div className="relative flex items-center justify-center">
               <motion.div
@@ -142,14 +142,14 @@ export const GiftMemoriesView: React.FC<GiftMemoriesViewProps> = ({
             </div>
 
             {/* Scrapbook Title Header */}
-            <header className="relative rounded-[28px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFE8F0] border-2 border-[#F7A8C4] shadow-[0_14px_38px_rgba(225,29,98,0.1)] px-5 py-6 sm:px-8 sm:py-7 text-center">
+            <header className="relative rounded-[24px] sm:rounded-[28px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF6F9] to-[#FFE8F0] border-2 border-[#F7A8C4] shadow-[0_14px_38px_rgba(225,29,98,0.1)] px-4 py-5 sm:px-8 sm:py-7 text-center">
               <div className="flex items-center justify-center gap-3 mb-1.5">
                 <Sparkles className="w-5 h-5 text-[#E11D62] animate-twinkle" aria-hidden="true" />
                 <CuteBowSVG className="w-14 h-10" />
                 <TinyPandaSVG className="w-11 h-9" />
               </div>
 
-              <h1 className="font-cursive text-4xl sm:text-5xl text-[#C9184A] leading-tight text-balance">
+              <h1 className="font-cursive text-[34px] min-[360px]:text-4xl sm:text-5xl text-[#C9184A] leading-tight text-balance">
                 {GIFT_1_MEMORIES_CONFIG.heading}
               </h1>
 
@@ -299,14 +299,14 @@ export const GiftMemoriesView: React.FC<GiftMemoriesViewProps> = ({
             </div>
 
             {/* Final Closing Emotional Message Section */}
-            <footer className="relative rounded-[32px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#F7A8C4] shadow-[0_18px_46px_rgba(225,29,98,0.12)] px-6 py-8 sm:px-10 sm:py-10 text-center overflow-hidden">
+            <footer className="relative rounded-[28px] sm:rounded-[32px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EC] border-2 border-[#F7A8C4] shadow-[0_18px_46px_rgba(225,29,98,0.12)] px-5 py-7 sm:px-10 sm:py-10 text-center overflow-hidden">
               <div className="flex items-center justify-center gap-4 mb-4">
                 <Heart className="w-5 h-5 text-[#FF4D8D] fill-[#FFB3C6] animate-twinkle" aria-hidden="true" />
                 <TinyPandaSVG className="w-16 h-14" />
                 <Sparkles className="w-5 h-5 text-[#E11D62] animate-twinkle" aria-hidden="true" />
               </div>
 
-              <p className="font-cursive text-3xl sm:text-4xl md:text-5xl text-[#C9184A] leading-snug text-balance">
+              <p className="font-cursive text-[30px] min-[360px]:text-3xl sm:text-4xl md:text-5xl text-[#C9184A] leading-snug text-balance">
                 {GIFT_1_MEMORIES_CONFIG.closingPrimary}
               </p>
 
@@ -315,7 +315,7 @@ export const GiftMemoriesView: React.FC<GiftMemoriesViewProps> = ({
               </p>
 
               {/* Rounded Bubble-Style Back to Gifts Button */}
-              <div className="mt-8">
+              <div className="mt-7 sm:mt-8">
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -324,7 +324,7 @@ export const GiftMemoriesView: React.FC<GiftMemoriesViewProps> = ({
                     soundFx.playSparkle();
                     onCompleteAndBack();
                   }}
-                  className="min-h-[52px] px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_32px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto max-w-full min-h-[52px] px-7 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_32px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer sm:whitespace-nowrap shrink-0"
                 >
                   Back to Gifts 🎁
                 </motion.button>

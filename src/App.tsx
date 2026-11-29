@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ArrowLeft, Heart, Music, VolumeX } from 'lucide-react';
 import { BIRTHDAY_PERSON } from './config/birthdayConfig';
 import { FloatingAmbience } from './components/CuteArtwork';
@@ -29,7 +29,7 @@ export default function App() {
     chocolate: false,
     letter: false,
   });
-  const [musicOn, setMusicOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(true);
 
   // Brief gentle celebratory entrance shimmer when first opening the website
   const [showEntranceBanner, setShowEntranceBanner] = useState(true);
@@ -38,8 +38,19 @@ export default function App() {
     const timer = window.setTimeout(() => {
       setShowEntranceBanner(false);
     }, 2600);
+
+    soundFx.startMusic();
+
+    const handleFirstGesture = () => {
+      soundFx.resumeOnUserGesture();
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
     return () => {
       window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
       soundFx.stopMusic();
     };
   }, []);
@@ -83,34 +94,35 @@ export default function App() {
   };
 
   return (
-    <div className="birthday-canvas min-h-screen flex flex-col justify-between relative overflow-x-hidden">
-      <FloatingAmbience />
+    <MotionConfig reducedMotion="user">
+      <div className="birthday-canvas min-h-screen w-full flex flex-col justify-between relative overflow-x-hidden">
+        <FloatingAmbience />
 
-      {/* Compact Top Bar (strictly within 15% mobile height cap) */}
-      <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#FFF5F8]/80 border-b border-[#F9D5E3]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 min-w-0">
-            {currentPage !== 'welcome' && (
-              <button
-                type="button"
-                onClick={handleBackStep}
-                aria-label="Go back"
-                className="min-h-[40px] min-w-[40px] -ml-1 rounded-full flex items-center justify-center text-[#9E1442] hover:bg-[#FFE4EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer shrink-0"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-            )}
-            <span className="font-cursive text-2xl sm:text-3xl text-[#C9184A] truncate">
-              Sony&apos;s {BIRTHDAY_PERSON.ageLabel} Birthday
-            </span>
-          </div>
+        {/* Compact Top Bar (strictly within 15% mobile height cap) */}
+        <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#FFF5F8]/80 border-b border-[#F9D5E3]">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              {currentPage !== 'welcome' && (
+                <button
+                  type="button"
+                  onClick={handleBackStep}
+                  aria-label="Go back"
+                  className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-full flex items-center justify-center text-[#9E1442] hover:bg-[#FFE4EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer shrink-0"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+              )}
+              <span className="font-cursive text-[22px] sm:text-3xl text-[#C9184A] truncate">
+                Sony&apos;s {BIRTHDAY_PERSON.ageLabel} Birthday
+              </span>
+            </div>
 
           <button
             type="button"
             onClick={handleToggleMusic}
             aria-pressed={musicOn}
             aria-label={musicOn ? 'Pause birthday music' : 'Play soft birthday music'}
-            className={`min-h-[40px] px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0 ${
               musicOn
                 ? 'bg-gradient-to-r from-[#FF4D8D] to-[#D90429] border-transparent text-white shadow-sm'
                 : 'bg-white/90 border-[#F497B6] text-[#9E1442] hover:bg-[#FFF0F5]'
@@ -232,13 +244,14 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Clean Personal Footer */}
-      <footer className="relative z-10 py-5 px-4 text-center border-t border-[#F9D5E3]/70 bg-[#FFF8FA]/60">
-        <p className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#9E1442]">
-          <span>Made with love by {BIRTHDAY_PERSON.senderName}</span>
-          <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF4D8D]" aria-hidden="true" />
-        </p>
-      </footer>
-    </div>
+        {/* Clean Personal Footer */}
+        <footer className="relative z-10 py-5 px-4 text-center border-t border-[#F9D5E3]/70 bg-[#FFF8FA]/60">
+          <p className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#9E1442]">
+            <span>Made with love by {BIRTHDAY_PERSON.senderName}</span>
+            <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF4D8D]" aria-hidden="true" />
+          </p>
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }

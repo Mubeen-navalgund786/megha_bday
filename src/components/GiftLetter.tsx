@@ -265,29 +265,29 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95, y: -14 }}
             transition={{ duration: 0.4 }}
-            className="relative rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EE] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] px-5 py-8 sm:px-10 sm:py-11 text-center overflow-hidden"
+            className="relative rounded-[28px] sm:rounded-[34px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE4EE] border-2 border-[#F7A8C4] shadow-[0_24px_60px_rgba(225,29,98,0.14)] px-4 py-7 sm:px-10 sm:py-11 text-center overflow-hidden"
           >
             {/* Subtle Floating Hearts & Tiny Flowers Around Envelope */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <Heart className="absolute top-6 left-6 w-5 h-5 text-[#FF8FAB]/60 fill-[#FFC2D4] animate-twinkle" />
-              <Sparkles className="absolute top-8 right-8 w-5 h-5 text-[#E11D62]/50 animate-twinkle" />
-              <Flower2 className="absolute bottom-8 left-7 w-6 h-6 text-[#FF75A0]/50 animate-float-slow" />
-              <Heart className="absolute bottom-10 right-8 w-5 h-5 text-[#D90429]/45 fill-[#FFB3C6] animate-twinkle" />
+              <Heart className="absolute top-4 left-4 sm:top-6 sm:left-6 w-4 h-4 sm:w-5 sm:h-5 text-[#FF8FAB]/60 fill-[#FFC2D4] animate-twinkle" />
+              <Sparkles className="absolute top-5 right-5 sm:top-8 sm:right-8 w-4 h-4 sm:w-5 sm:h-5 text-[#E11D62]/50 animate-twinkle" />
+              <Flower2 className="absolute bottom-6 left-5 sm:bottom-8 sm:left-7 w-5 h-5 sm:w-6 sm:h-6 text-[#FF75A0]/50 animate-float-slow" />
+              <Heart className="absolute bottom-7 right-5 sm:bottom-10 sm:right-8 w-4 h-4 sm:w-5 sm:h-5 text-[#D90429]/45 fill-[#FFB3C6] animate-twinkle" />
             </div>
 
             {/* Header Decoration */}
             <div className="relative z-10 flex items-center justify-center gap-3 mb-2">
-              <TinyPandaSVG className="w-14 h-11" />
-              <CuteBowSVG className="w-14 h-10" />
+              <TinyPandaSVG className="w-12 h-10 sm:w-14 sm:h-11" />
+              <CuteBowSVG className="w-12 h-9 sm:w-14 sm:h-10" />
             </div>
 
             {/* Top Envelope Label */}
-            <h1 className="relative z-10 font-cursive text-4xl sm:text-5xl text-[#C9184A] leading-tight text-balance">
+            <h1 className="relative z-10 font-cursive text-[34px] min-[360px]:text-4xl sm:text-5xl text-[#C9184A] leading-tight text-balance">
               {PERSONAL_LETTER_CONFIG.envelopeLabel}
             </h1>
 
             {/* Interactive Pastel Pink Envelope */}
-            <div className="relative z-10 my-7 sm:my-9 flex justify-center">
+            <div className="relative z-10 my-6 sm:my-9 flex justify-center">
               <motion.button
                 type="button"
                 onClick={beginEnvelopeOpening}
@@ -457,9 +457,9 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
                       transition={{ duration: 0.42 }}
                       className="pointer-events-none absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 z-40 flex flex-col items-center"
                     >
-                      <CuteBowSVG className="w-14 h-9 -mb-3 drop-shadow-sm" />
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FF4D8D] via-[#E11D62] to-[#B80D3E] border-4 border-[#FFE8F0] shadow-[0_8px_20px_rgba(184,13,62,0.35)] flex items-center justify-center">
-                        <Heart className="w-7 h-7 text-white fill-white" />
+                      <CuteBowSVG className="w-11 h-7 sm:w-14 sm:h-9 -mb-2.5 sm:-mb-3 drop-shadow-sm" />
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#FF4D8D] via-[#E11D62] to-[#B80D3E] border-3 sm:border-4 border-[#FFE8F0] shadow-[0_8px_20px_rgba(184,13,62,0.35)] flex items-center justify-center">
+                        <Heart className="w-5 h-5 sm:w-7 sm:h-7 text-white fill-white" />
                       </div>
                     </motion.div>
                   )}
@@ -480,7 +480,7 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
                 whileTap={phase === 'ENVELOPE' ? { scale: 0.96 } : undefined}
                 onClick={beginEnvelopeOpening}
                 disabled={phase === 'OPENING'}
-                className="min-h-[52px] px-9 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer disabled:opacity-80 whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto max-w-full min-h-[52px] px-6 sm:px-9 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base sm:text-lg shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer disabled:opacity-80 sm:whitespace-nowrap shrink-0"
               >
                 {phase === 'OPENING'
                   ? 'Opening your letter...'
@@ -503,7 +503,7 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
             className="relative"
           >
             {/* Warm Cream / Ivory Complete Single-Page Stationery Paper */}
-            <div className="relative rounded-[30px] letter-paper-texture border-2 border-[#F5B4C9] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-5 sm:p-8 md:p-9 overflow-hidden">
+            <div className="relative rounded-[26px] sm:rounded-[30px] letter-paper-texture border-2 border-[#F5B4C9] shadow-[0_24px_60px_rgba(225,29,98,0.14)] p-4 sm:p-8 md:p-9 overflow-hidden">
               {/* Completed Tiny Floating Hearts & Sparkles Around Paper */}
               {isTypingComplete && (
                 <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
@@ -530,9 +530,9 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
                       style={{ left: pos.left, top: pos.top }}
                     >
                       {idx % 2 === 0 ? (
-                        <Heart className="w-5 h-5 text-[#FF4D8D] fill-[#FFB3C6]" />
+                        <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF4D8D] fill-[#FFB3C6]" />
                       ) : (
-                        <Sparkles className="w-5 h-5 text-[#E11D62]" />
+                        <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#E11D62]" />
                       )}
                     </motion.div>
                   ))}
@@ -540,33 +540,33 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
               )}
 
               {/* Delicate Rose-Red Corner Decorations */}
-              <div className="pointer-events-none absolute top-3.5 left-3.5 text-[#E11D62]/55" aria-hidden="true">
-                <Flower2 className="w-7 h-7" />
+              <div className="pointer-events-none absolute top-3 left-3 sm:top-3.5 sm:left-3.5 text-[#E11D62]/55" aria-hidden="true">
+                <Flower2 className="w-5 h-5 sm:w-7 sm:h-7" />
               </div>
-              <div className="pointer-events-none absolute top-3.5 right-3.5 text-[#E11D62]/55" aria-hidden="true">
-                <Flower2 className="w-7 h-7" />
+              <div className="pointer-events-none absolute top-3 right-3 sm:top-3.5 sm:right-3.5 text-[#E11D62]/55" aria-hidden="true">
+                <Flower2 className="w-5 h-5 sm:w-7 sm:h-7" />
               </div>
-              <div className="pointer-events-none absolute bottom-3.5 left-3.5 text-[#FF7AA8]/55" aria-hidden="true">
-                <Heart className="w-5 h-5 fill-[#FFB3C6]" />
+              <div className="pointer-events-none absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 text-[#FF7AA8]/55" aria-hidden="true">
+                <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-[#FFB3C6]" />
               </div>
-              <div className="pointer-events-none absolute bottom-3.5 right-3.5 text-[#FF7AA8]/55" aria-hidden="true">
-                <Heart className="w-5 h-5 fill-[#FFB3C6]" />
+              <div className="pointer-events-none absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 text-[#FF7AA8]/55" aria-hidden="true">
+                <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-[#FFB3C6]" />
               </div>
 
               {/* Letter Stationery Header */}
-              <div className="flex flex-col items-center text-center mb-4 pb-3 border-b border-[#F4C2D4]/60">
+              <div className="flex flex-col items-center text-center mb-4 pb-3 px-4 sm:px-0 border-b border-[#F4C2D4]/60">
                 <div className="flex items-center gap-2.5 mb-1">
                   <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF8FAB]" aria-hidden="true" />
                   <CuteBowSVG className="w-12 h-8" />
                   <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF8FAB]" aria-hidden="true" />
                 </div>
-                <p className="font-cursive text-3xl sm:text-4xl text-[#C9184A]">
+                <p className="font-cursive text-[30px] min-[360px]:text-3xl sm:text-4xl text-[#C9184A] leading-tight">
                   A Birthday Letter For Sony 💌
                 </p>
               </div>
 
               {/* Complete Single-Page Letter Body (No Inner Scroll Container) */}
-              <div className="px-1 sm:px-4 py-1 space-y-3 sm:space-y-3.5">
+              <div className="px-1 sm:px-4 py-1 space-y-3 sm:space-y-3.5 break-words">
                 {renderedBlocks.items.map((block, bIdx) => {
                   const hasWords = block.visibleWords.length > 0;
                   const isActiveCursorBlock =
@@ -728,7 +728,7 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
             </div>
 
             {/* Action Buttons Below Paper (Zero Overlap With Letter Text) */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
               {isTypingComplete && (
                 <motion.button
                   type="button"
@@ -737,7 +737,7 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
                   whileHover={{ scale: 1.04, y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={handleReadAgain}
-                  className="min-h-[50px] px-7 py-3 rounded-full bg-white border-2 border-[#F497B6] text-[#9E1442] font-bold text-base shadow-sm hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                  className="min-h-[50px] px-6 sm:px-7 py-3 rounded-full bg-white border-2 border-[#F497B6] text-[#9E1442] font-bold text-sm sm:text-base shadow-sm hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Read Again 💗</span>
@@ -753,7 +753,7 @@ export const GiftLetter: React.FC<GiftLetterProps> = ({
                   clearAllTimers();
                   onClose();
                 }}
-                className="min-h-[50px] px-8 py-3 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-base shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_32px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[50px] px-7 sm:px-8 py-3 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-sm sm:text-base shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_32px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0"
               >
                 Back to Gifts 🎁
               </motion.button>

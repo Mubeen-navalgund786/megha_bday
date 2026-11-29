@@ -10,14 +10,23 @@
   html {
     font-family: var(--font-rounded);
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     background-color: #fff5f8;
     color: #4a152b;
     overflow-x: hidden;
+    max-width: 100%;
     margin: 0;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 }
 
