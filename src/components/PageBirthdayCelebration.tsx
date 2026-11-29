@@ -6,6 +6,7 @@ import {
   CelebrationSky,
   CuteBowSVG,
   IllustrationFrame,
+  PageFloatingStickers,
   PandaHoldingHeartSVG,
   TinyPandaSVG,
 } from './CuteArtwork';
@@ -39,7 +40,7 @@ const InteractiveBirthdayCake: React.FC<{
       <div
         className={`pointer-events-none absolute -inset-2 rounded-full blur-2xl transition-opacity duration-700 ${
           candleState === 'blown'
-            ? 'bg-[#FFD6E4]/55 opacity-80'
+            ? 'bg-[#B9E5FF]/65 opacity-80'
             : 'bg-[#FFE5B4]/75 opacity-95'
         }`}
         aria-hidden="true"
@@ -53,11 +54,11 @@ const InteractiveBirthdayCake: React.FC<{
             animate={{ opacity: [0, 1, 0.95, 0], x: [-52, 8, 48, 76], scale: [0.85, 1.08, 1] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: 'easeInOut' }}
-            className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 text-[#FF4D8D]"
+            className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 text-[#2457C5]"
             aria-hidden="true"
           >
             <Wind className="w-8 h-8 drop-shadow-sm" />
-            <span className="font-handwritten text-xl font-bold text-[#C9184A] drop-shadow-sm">
+            <span className="font-handwritten text-xl font-bold text-[#173B8F] drop-shadow-sm">
               whooosh~
             </span>
           </motion.div>
@@ -73,20 +74,20 @@ const InteractiveBirthdayCake: React.FC<{
               : { y: 0 }
         }
         transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative z-10 w-[232px] h-[232px] min-[360px]:w-[264px] min-[360px]:h-[264px] sm:w-[310px] sm:h-[310px] rounded-[26px] sm:rounded-[30px] bg-white/95 p-1.5 sm:p-2 border-2 border-[#F497B6] shadow-[0_18px_42px_rgba(225,29,98,0.18)]"
+        className="relative z-10 w-[232px] h-[232px] min-[360px]:w-[264px] min-[360px]:h-[264px] sm:w-[310px] sm:h-[310px] rounded-[26px] sm:rounded-[30px] bg-white/95 p-1.5 sm:p-2 border-2 border-[#87CEEB] shadow-[0_18px_42px_rgba(36,87,197,0.18)]"
       >
         <div
-          className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#FFF5F8]"
+          className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#F4FAFF]"
           role="img"
           aria-label={
             candleState === 'blown'
-              ? 'Real two-tier pastel pink and cream birthday cake with three unlit candles and rising smoke'
-              : 'Real two-tier pastel pink and cream birthday cake with three lit glowing candles'
+              ? 'Real two-tier pastel sky blue and cream birthday cake with three unlit candles and rising smoke'
+              : 'Real two-tier pastel sky blue and cream birthday cake with three lit glowing candles'
           }
         >
           <img
             src={IMAGES.realBirthdayCake}
-            alt="Real two-tier pastel pink and cream birthday cake with strawberries and three candles"
+            alt="Real two-tier pastel sky blue and cream birthday cake with three candles"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover select-none pointer-events-none"
           />
@@ -185,12 +186,12 @@ const InteractiveBirthdayCake: React.FC<{
                 >
                   <path
                     d="M14 44 Q9 34 16 25 Q20 17 12 8"
-                    stroke="#C7B2BA"
+                    stroke="#9DB4CC"
                     strokeWidth="2.4"
                     strokeLinecap="round"
                     fill="none"
                   />
-                  <circle cx="13" cy="6" r="2.6" fill="#DFC9D1" opacity="0.7" />
+                  <circle cx="13" cy="6" r="2.6" fill="#C5D6E8" opacity="0.7" />
                 </motion.svg>
               )}
             </div>
@@ -250,20 +251,22 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-14"
+      className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-14"
     >
+      <PageFloatingStickers page="celebration" />
+
       {/* Floating Balloons, Hearts & Confetti Celebration Sky when candles are blown out */}
       {showCelebrationSky && <CelebrationSky />}
 
       {/* Top Back to Gifts Button */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="relative z-10 mb-4 flex items-center justify-between">
         <button
           type="button"
           onClick={() => {
             soundFx.playTap();
             onBackToGifts();
           }}
-          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-[#F497B6] text-[#9E1442] text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-[#87CEEB] text-[#16345C] text-sm font-bold hover:bg-[#EAF6FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B9E5FF] cursor-pointer whitespace-nowrap shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Gifts</span>
@@ -271,15 +274,15 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
       </div>
 
       {/* Main Birthday Celebration Container */}
-      <div className="relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE5EE] border-2 border-[#F7A8C4] shadow-[0_24px_64px_rgba(225,29,98,0.15)] px-4 py-7 sm:px-10 sm:py-11 overflow-hidden">
+      <div className="relative z-10 rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFFDF8] via-[#F4FAFF] to-[#DCEEFF] border-2 border-[#87CEEB] shadow-[0_24px_64px_rgba(36,87,197,0.15)] px-4 py-7 sm:px-10 sm:py-11 overflow-hidden">
         {/* Subtle Corner Decorations (kept cleanly away from content text) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <Heart className="absolute top-4 left-4 sm:top-6 sm:left-6 w-4 h-4 sm:w-5 sm:h-5 text-[#FF75A0]/55 fill-[#FFB3C6] animate-twinkle" />
-          <Sparkles className="absolute top-4 right-4 sm:top-7 sm:right-7 w-4 h-4 sm:w-5 sm:h-5 text-[#E11D62]/55 animate-twinkle" />
-          <Flower2 className="hidden sm:block absolute top-1/3 left-5 w-6 h-6 text-[#FF8FAB]/50 animate-float-slow" />
-          <Flower2 className="hidden sm:block absolute top-1/3 right-5 w-6 h-6 text-[#E11D62]/40 animate-float-slow" />
-          <Heart className="absolute bottom-6 left-5 sm:bottom-8 sm:left-7 w-4 h-4 sm:w-5 sm:h-5 text-[#D90429]/45 fill-[#FFB3C6] animate-twinkle" />
-          <Sparkles className="absolute bottom-6 right-5 sm:bottom-9 sm:right-7 w-4 h-4 sm:w-5 sm:h-5 text-[#FF4D8D]/55 animate-twinkle" />
+          <Heart className="absolute top-4 left-4 sm:top-6 sm:left-6 w-4 h-4 sm:w-5 sm:h-5 text-[#5AB2FF]/60 fill-[#B9E5FF] animate-twinkle" />
+          <Sparkles className="absolute top-4 right-4 sm:top-7 sm:right-7 w-4 h-4 sm:w-5 sm:h-5 text-[#2457C5]/55 animate-twinkle" />
+          <Flower2 className="hidden sm:block absolute top-1/3 left-5 w-6 h-6 text-[#5AB2FF]/50 animate-float-slow" />
+          <Flower2 className="hidden sm:block absolute top-1/3 right-5 w-6 h-6 text-[#2457C5]/40 animate-float-slow" />
+          <Heart className="absolute bottom-6 left-5 sm:bottom-8 sm:left-7 w-4 h-4 sm:w-5 sm:h-5 text-[#173B8F]/45 fill-[#87CEEB] animate-twinkle" />
+          <Sparkles className="absolute bottom-6 right-5 sm:bottom-9 sm:right-7 w-4 h-4 sm:w-5 sm:h-5 text-[#5AB2FF]/60 animate-twinkle" />
         </div>
 
         {/* 1. CELEBRATION HEADER */}
@@ -287,18 +290,18 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
           <div className="inline-flex items-center justify-center gap-3 mb-2">
             <TinyPandaSVG className="w-12 h-10" />
             <CuteBowSVG className="w-14 h-10" />
-            <Sparkles className="w-5 h-5 text-[#E11D62] animate-twinkle" aria-hidden="true" />
+            <Sparkles className="w-5 h-5 text-[#2457C5] animate-twinkle" aria-hidden="true" />
           </div>
 
-          <h1 className="font-cursive text-[34px] min-[360px]:text-4xl sm:text-5xl md:text-6xl text-[#C9184A] leading-tight text-balance">
+          <h1 className="font-cursive text-[34px] min-[360px]:text-4xl sm:text-5xl md:text-6xl text-[#2457C5] leading-tight text-balance">
             {PAGE_4_CELEBRATION_CONFIG.heading}
           </h1>
 
-          <p className="mt-2.5 font-handwritten text-2xl sm:text-3xl text-[#9E1442] font-bold">
+          <p className="mt-2.5 font-handwritten text-2xl sm:text-3xl text-[#173B8F] font-bold">
             {PAGE_4_CELEBRATION_CONFIG.subheading}
           </p>
 
-          <p className="mt-2 text-sm sm:text-base text-[#7A3550] font-medium max-w-xl mx-auto leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-[#355C8A] font-medium max-w-xl mx-auto leading-relaxed">
             {PAGE_4_CELEBRATION_CONFIG.subtitle}
           </p>
         </header>
@@ -308,21 +311,21 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
           <div className="relative w-full max-w-md sm:max-w-xl">
             {/* Tiny hearts & sparkles around the photo frame */}
             <Heart
-              className="pointer-events-none absolute -top-3 -left-3 w-6 h-6 text-[#E11D62] fill-[#FF75A0] drop-shadow-sm z-20 animate-twinkle"
+              className="pointer-events-none absolute -top-3 -left-3 w-6 h-6 text-[#2457C5] fill-[#87CEEB] drop-shadow-sm z-20 animate-twinkle"
               aria-hidden="true"
             />
             <Sparkles
-              className="pointer-events-none absolute -top-3 -right-3 w-6 h-6 text-[#E11D62] z-20 animate-twinkle"
+              className="pointer-events-none absolute -top-3 -right-3 w-6 h-6 text-[#2457C5] z-20 animate-twinkle"
               aria-hidden="true"
             />
             <Heart
-              className="pointer-events-none absolute -bottom-3 -right-2 w-5 h-5 text-[#D90429] fill-[#FFB3C6] z-20"
+              className="pointer-events-none absolute -bottom-3 -right-2 w-5 h-5 text-[#173B8F] fill-[#B9E5FF] z-20"
               aria-hidden="true"
             />
 
-            <div className="rounded-[28px] bg-white p-2.5 sm:p-3 border-2 border-[#F497B6] shadow-[0_16px_40px_rgba(225,29,98,0.14)]">
+            <div className="rounded-[28px] bg-white p-2.5 sm:p-3 border-2 border-[#87CEEB] shadow-[0_16px_40px_rgba(36,87,197,0.14)]">
               {PAGE_4_CELEBRATION_CONFIG.photo ? (
-                <div className="w-full rounded-[20px] overflow-hidden bg-[#FFF5F8]">
+                <div className="w-full rounded-[20px] overflow-hidden bg-[#F4FAFF]">
                   <IllustrationFrame
                     src={PAGE_4_CELEBRATION_CONFIG.photo}
                     alt={PAGE_4_CELEBRATION_CONFIG.photoAlt}
@@ -331,12 +334,12 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
                   />
                 </div>
               ) : (
-                <div className="w-full aspect-[4/4.4] rounded-[20px] border-2 border-dashed border-[#F497B6] bg-gradient-to-b from-[#FFFDFB] via-[#FFF4F8] to-[#FFE8F0] p-6 flex flex-col items-center justify-center text-center">
+                <div className="w-full aspect-[4/4.4] rounded-[20px] border-2 border-dashed border-[#87CEEB] bg-gradient-to-b from-[#FFFDF8] via-[#F4FAFF] to-[#DCEEFF] p-6 flex flex-col items-center justify-center text-center">
                   <TinyPandaSVG className="w-16 h-13 mb-2" />
-                  <div className="w-12 h-12 rounded-full bg-[#FFE0EB] text-[#C9184A] flex items-center justify-center mb-3 shadow-inner">
+                  <div className="w-12 h-12 rounded-full bg-[#DCEEFF] text-[#2457C5] flex items-center justify-center mb-3 shadow-inner">
                     <Camera className="w-6 h-6" />
                   </div>
-                  <p className="font-handwritten text-2xl sm:text-[26px] font-bold text-[#9E1442] leading-snug">
+                  <p className="font-handwritten text-2xl sm:text-[26px] font-bold text-[#173B8F] leading-snug">
                     {PAGE_4_CELEBRATION_CONFIG.photoPlaceholder}
                   </p>
                 </div>
@@ -347,16 +350,16 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
 
         {/* 3. INTERACTIVE BIRTHDAY CAKE WITH CANDLES & MAKE A WISH INTERACTION */}
         <div className="relative z-10 mt-9 flex flex-col items-center text-center">
-          {/* Decorative flanking balloons & flowers around the cake stage */}
+          {/* Decorative flanking blue balloons around the cake stage */}
           <div className="relative w-full max-w-lg flex items-center justify-center">
             <svg
               viewBox="0 0 64 110"
               className="hidden sm:block w-14 h-24 shrink-0 opacity-90 animate-float-slow"
               aria-hidden="true"
             >
-              <ellipse cx="32" cy="34" rx="22" ry="27" fill="#FF8FAB" stroke="#E11D62" strokeWidth="1.5" />
-              <ellipse cx="23" cy="24" rx="5" ry="9" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 23 24)" />
-              <path d="M32 61 Q28 80 34 94 Q36 102 31 108" stroke="#C9184A" strokeWidth="1.6" fill="none" />
+              <ellipse cx="32" cy="34" rx="22" ry="27" fill="#87CEEB" stroke="#2457C5" strokeWidth="1.5" />
+              <ellipse cx="23" cy="24" rx="5" ry="9" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 23 24)" />
+              <path d="M32 61 Q28 80 34 94 Q36 102 31 108" stroke="#2457C5" strokeWidth="1.6" fill="none" />
             </svg>
 
             <InteractiveBirthdayCake
@@ -372,12 +375,12 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
             >
               <path
                 d="M32 24 C24 10 8 14 8 29 C8 45 32 58 32 58 C32 58 56 45 56 29 C56 14 40 10 32 24 Z"
-                fill="#FF4D8D"
-                stroke="#B5174B"
+                fill="#5AB2FF"
+                stroke="#173B8F"
                 strokeWidth="1.5"
               />
-              <ellipse cx="20" cy="26" rx="4" ry="7" fill="#FFFFFF" opacity="0.4" transform="rotate(-20 20 26)" />
-              <path d="M32 58 Q28 76 34 90 Q36 99 30 108" stroke="#C9184A" strokeWidth="1.6" fill="none" />
+              <ellipse cx="20" cy="26" rx="4" ry="7" fill="#FFFFFF" opacity="0.45" transform="rotate(-20 20 26)" />
+              <path d="M32 58 Q28 76 34 90 Q36 99 30 108" stroke="#2457C5" strokeWidth="1.6" fill="none" />
             </svg>
           </div>
 
@@ -391,7 +394,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.25 }}
-                  className="font-handwritten text-2xl sm:text-3xl font-bold text-[#C9184A]"
+                  className="font-handwritten text-2xl sm:text-3xl font-bold text-[#2457C5]"
                   role="status"
                 >
                   {PAGE_4_CELEBRATION_CONFIG.wishPreparingMessage}
@@ -404,7 +407,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
                   initial={{ opacity: 0, scale: 0.9, y: 6 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="font-handwritten text-3xl sm:text-4xl font-bold text-[#C9184A]"
+                  className="font-handwritten text-3xl sm:text-4xl font-bold text-[#2457C5]"
                   role="status"
                 >
                   {PAGE_4_CELEBRATION_CONFIG.wishCelebrationMessage}
@@ -422,7 +425,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
                 whileTap={candleState === 'lit' ? { scale: 0.96 } : undefined}
                 onClick={handleMakeWishAndBlow}
                 disabled={candleState !== 'lit'}
-                className="w-full sm:w-auto max-w-full min-h-[52px] px-5 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-[15px] sm:text-lg leading-snug shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer disabled:opacity-80 disabled:cursor-default sm:whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto max-w-full min-h-[52px] px-5 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#5AB2FF] via-[#2457C5] to-[#173B8F] text-white font-bold text-[15px] sm:text-lg leading-snug shadow-[0_12px_26px_rgba(36,87,197,0.3)] hover:shadow-[0_16px_34px_rgba(23,59,143,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#87CEEB] cursor-pointer disabled:opacity-80 disabled:cursor-default sm:whitespace-nowrap shrink-0"
               >
                 {candleState === 'blowing'
                   ? 'Making your wish... ✨'
@@ -432,7 +435,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
               <button
                 type="button"
                 onClick={handleRelightCandles}
-                className="min-h-[46px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-[#F497B6] text-[#9E1442] text-sm font-bold hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFB3C6] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[46px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-[#87CEEB] text-[#16345C] text-sm font-bold hover:bg-[#EAF6FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B9E5FF] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Flame className="w-4 h-4 text-[#FF9F1C]" />
                 <span>Relight Candles</span>
@@ -451,16 +454,16 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 mt-8 sm:mt-9 max-w-2xl mx-auto"
             >
-              <div className="relative rounded-[24px] sm:rounded-[28px] bg-gradient-to-b from-[#FFFDF8] via-[#FFF7FA] to-[#FFF0F5] border-2 border-[#F5B4C9] shadow-[0_18px_46px_rgba(225,29,98,0.13)] p-5 sm:p-8 text-center">
+              <div className="relative rounded-[24px] sm:rounded-[28px] bg-gradient-to-b from-[#FFFDF8] via-[#F4FAFF] to-[#DCEEFF] border-2 border-[#87CEEB] shadow-[0_18px_46px_rgba(36,87,197,0.13)] p-5 sm:p-8 text-center">
                 <div className="flex items-center justify-center gap-2 sm:gap-2.5 mb-2">
-                  <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF8FAB] shrink-0" aria-hidden="true" />
-                  <h2 className="font-handwritten text-[28px] min-[360px]:text-3xl sm:text-4xl font-bold text-[#C9184A] leading-tight">
+                  <Heart className="w-4 h-4 text-[#2457C5] fill-[#87CEEB] shrink-0" aria-hidden="true" />
+                  <h2 className="font-handwritten text-[28px] min-[360px]:text-3xl sm:text-4xl font-bold text-[#2457C5] leading-tight">
                     {PAGE_4_CELEBRATION_CONFIG.wishCardHeading}
                   </h2>
-                  <Sparkles className="w-4 h-4 text-[#E11D62] shrink-0" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 text-[#2457C5] shrink-0" aria-hidden="true" />
                 </div>
 
-                <div className="mt-4 space-y-3.5 text-[15px] sm:text-[17px] font-semibold text-[#4A152B] leading-relaxed">
+                <div className="mt-4 space-y-3.5 text-[15px] sm:text-[17px] font-semibold text-[#16345C] leading-relaxed">
                   {PAGE_4_CELEBRATION_CONFIG.wishParagraphs.map((line, idx) => (
                     <motion.p
                       key={idx}
@@ -469,7 +472,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
                       transition={{ duration: 0.4, delay: 0.15 + idx * 0.18 }}
                       className={
                         idx === 0 || idx === PAGE_4_CELEBRATION_CONFIG.wishParagraphs.length - 1
-                          ? 'font-handwritten text-2xl sm:text-[26px] font-bold text-[#9E1442]'
+                          ? 'font-handwritten text-2xl sm:text-[26px] font-bold text-[#173B8F]'
                           : ''
                       }
                     >
@@ -497,7 +500,7 @@ export const PageBirthdayCelebration: React.FC<PageBirthdayCelebrationProps> = (
               soundFx.playSparkle();
               onContinueToNextSurprise();
             }}
-            className="w-full sm:w-auto max-w-full min-h-[52px] px-5 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF4D8D] via-[#E11D62] to-[#D90429] text-white font-bold text-[15px] sm:text-lg leading-snug shadow-[0_12px_26px_rgba(217,4,41,0.28)] hover:shadow-[0_16px_34px_rgba(217,4,41,0.38)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8FAB] cursor-pointer sm:whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto max-w-full min-h-[52px] px-5 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#5AB2FF] via-[#2457C5] to-[#173B8F] text-white font-bold text-[15px] sm:text-lg leading-snug shadow-[0_12px_26px_rgba(36,87,197,0.3)] hover:shadow-[0_16px_34px_rgba(23,59,143,0.42)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#87CEEB] cursor-pointer sm:whitespace-nowrap shrink-0"
           >
             {PAGE_4_CELEBRATION_CONFIG.continueButtonLabel}
           </motion.button>

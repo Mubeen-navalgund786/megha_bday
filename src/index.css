@@ -5,6 +5,19 @@
     --font-cursive: "Great Vibes", cursive;
     --font-handwritten: "Caveat", cursive;
     --font-rounded: "Quicksand", system-ui, -apple-system, sans-serif;
+
+    /* Centralized Sky Blue Birthday Theme Palette */
+    --blue-sky: #87ceeb;
+    --blue-light-sky: #b9e5ff;
+    --blue-pastel: #dceeff;
+    --blue-baby: #eaf6ff;
+    --blue-ice: #f4faff;
+    --blue-royal: #2457c5;
+    --blue-deep: #173b8f;
+    --blue-navy: #16345c;
+    --blue-powder: #c5e3f6;
+    --blue-white: #ffffff;
+    --blue-cream: #fffdf8;
   }
 
   html {
@@ -17,8 +30,8 @@
   }
 
   body {
-    background-color: #fff5f8;
-    color: #4a152b;
+    background-color: var(--blue-baby);
+    color: var(--blue-navy);
     overflow-x: hidden;
     max-width: 100%;
     margin: 0;
@@ -42,13 +55,13 @@
   font-family: var(--font-rounded);
 }
 
-/* Soft storybook pink & cream canvas */
+/* Soft dreamy sky blue, pastel blue & ice blue storybook canvas */
 .birthday-canvas {
   background:
-    radial-gradient(circle at 12% 14%, rgba(255, 182, 209, 0.42) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(255, 214, 228, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(255, 198, 218, 0.35) 0%, transparent 50%),
-    linear-gradient(180deg, #fff6f9 0%, #ffeef4 52%, #fff8fa 100%);
+    radial-gradient(circle at 12% 14%, rgba(185, 229, 255, 0.52) 0%, transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(220, 238, 255, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(135, 206, 235, 0.3) 0%, transparent 52%),
+    linear-gradient(180deg, #f4faff 0%, #eaf6ff 52%, #f4faff 100%);
 }
 
 /* Gentle floating animations (compositor-only) */
@@ -58,6 +71,36 @@
   }
   50% {
     transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes stickerDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-3deg);
+    opacity: 0.72;
+  }
+  25% {
+    transform: translate3d(6px, -8px, 0) rotate(2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(-4px, -14px, 0) rotate(4deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translate3d(-7px, -6px, 0) rotate(-1deg);
+    opacity: 0.94;
+  }
+}
+
+@keyframes stickerBounce {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(0px, -9px, 0) scale(1.07);
+    opacity: 0.96;
   }
 }
 
@@ -118,11 +161,11 @@
 @keyframes twinkleSoft {
   0%, 100% {
     transform: scale(0.85);
-    opacity: 0.35;
+    opacity: 0.38;
   }
   50% {
     transform: scale(1.15);
-    opacity: 0.9;
+    opacity: 0.92;
   }
 }
 
@@ -166,6 +209,14 @@
 
 .animate-float-slow {
   animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-sticker-drift {
+  animation: stickerDrift 6.4s ease-in-out infinite;
+}
+
+.animate-sticker-bounce {
+  animation: stickerBounce 3.8s ease-in-out infinite;
 }
 
 .animate-twinkle {
@@ -232,15 +283,15 @@
 }
 
 .letter-paper-texture {
-  background-color: #fffdf7;
+  background-color: #fffdf8;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(255, 228, 236, 0.35) 0%, transparent 45%),
-    radial-gradient(circle at 85% 88%, rgba(255, 236, 210, 0.35) 0%, transparent 48%),
+    radial-gradient(circle at 18% 12%, rgba(185, 229, 255, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 85% 88%, rgba(220, 238, 255, 0.38) 0%, transparent 48%),
     repeating-linear-gradient(
       to bottom,
       transparent 0px,
       transparent 33px,
-      rgba(244, 151, 182, 0.14) 34px
+      rgba(135, 206, 235, 0.2) 34px
     );
 }
 
@@ -249,18 +300,20 @@
 }
 
 .letter-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 228, 236, 0.45);
+  background: rgba(220, 238, 255, 0.55);
   border-radius: 9999px;
 }
 
 .letter-scroll::-webkit-scrollbar-thumb {
-  background: rgba(244, 114, 158, 0.55);
+  background: rgba(36, 87, 197, 0.45);
   border-radius: 9999px;
 }
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
+  .animate-sticker-drift,
+  .animate-sticker-bounce,
   .animate-twinkle,
   .animate-candle,
   .animate-balloon,

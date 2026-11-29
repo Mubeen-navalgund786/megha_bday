@@ -99,7 +99,7 @@ export default function App() {
         <FloatingAmbience />
 
         {/* Compact Top Bar (strictly within 15% mobile height cap) */}
-        <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#FFF5F8]/80 border-b border-[#F9D5E3]">
+        <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#F4FAFF]/85 border-b border-[#C5E3F6]">
           <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               {currentPage !== 'welcome' && (
@@ -107,12 +107,12 @@ export default function App() {
                   type="button"
                   onClick={handleBackStep}
                   aria-label="Go back"
-                  className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-full flex items-center justify-center text-[#9E1442] hover:bg-[#FFE4EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer shrink-0"
+                  className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-full flex items-center justify-center text-[#16345C] hover:bg-[#DCEEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#87CEEB] cursor-pointer shrink-0"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
               )}
-              <span className="font-cursive text-[22px] sm:text-3xl text-[#C9184A] truncate">
+              <span className="font-cursive text-[22px] sm:text-3xl text-[#2457C5] truncate">
                 Sony&apos;s {BIRTHDAY_PERSON.ageLabel} Birthday
               </span>
             </div>
@@ -122,10 +122,10 @@ export default function App() {
             onClick={handleToggleMusic}
             aria-pressed={musicOn}
             aria-label={musicOn ? 'Pause birthday music' : 'Play soft birthday music'}
-            className={`min-h-[44px] px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8FAB] cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#87CEEB] cursor-pointer whitespace-nowrap shrink-0 ${
               musicOn
-                ? 'bg-gradient-to-r from-[#FF4D8D] to-[#D90429] border-transparent text-white shadow-sm'
-                : 'bg-white/90 border-[#F497B6] text-[#9E1442] hover:bg-[#FFF0F5]'
+                ? 'bg-gradient-to-r from-[#5AB2FF] via-[#2457C5] to-[#173B8F] border-transparent text-white shadow-sm'
+                : 'bg-white/95 border-[#87CEEB] text-[#16345C] hover:bg-[#EAF6FF]'
             }`}
           >
             {musicOn ? <Music className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -144,7 +144,7 @@ export default function App() {
             transition={{ duration: 0.35 }}
             className="pointer-events-none relative z-20 text-center pt-3 px-4"
           >
-            <p className="font-handwritten text-xl sm:text-2xl text-[#C9184A] font-semibold">
+            <p className="font-handwritten text-xl sm:text-2xl text-[#2457C5] font-semibold">
               ✨ Happy 21st Birthday Surprise Loading... ✨
             </p>
           </motion.div>
@@ -245,10 +245,10 @@ export default function App() {
       </main>
 
         {/* Clean Personal Footer */}
-        <footer className="relative z-10 py-5 px-4 text-center border-t border-[#F9D5E3]/70 bg-[#FFF8FA]/60">
-          <p className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#9E1442]">
+        <footer className="relative z-10 py-5 px-4 text-center border-t border-[#C5E3F6]/80 bg-[#F4FAFF]/75">
+          <p className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#16345C]">
             <span>Made with love by {BIRTHDAY_PERSON.senderName}</span>
-            <Heart className="w-4 h-4 text-[#E11D62] fill-[#FF4D8D]" aria-hidden="true" />
+            <Heart className="w-4 h-4 text-[#2457C5] fill-[#87CEEB]" aria-hidden="true" />
           </p>
         </footer>
       </div>
